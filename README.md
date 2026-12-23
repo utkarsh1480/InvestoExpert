@@ -1,37 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# InvestoXpert homepage
 
-## Getting Started
+A responsive, single-page real estate UI built with Next.js App Router, JavaScript, React and Tailwind CSS. The [Figma homepage](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1) is the design reference.
 
-First, run the development server:
+## Run locally
+
+Use Node.js 22 or 24 and npm. From the folder containing `package.json`, run
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). No API keys or database are required.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+For a production check, stop the development server and run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Where to start
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/page.js` lists the homepage sections in order.
+- `src/app/layout.js` loads Poppins and sets the page title and description.
+- `src/components/` contains one file per section. Each list is an array next to the section that displays it. `ProjectCard` renders a single listing. `NewsCard` is shared by insights and awards.
+- `src/app/globals.css` holds the shared styles, hero layout, mobile scrolling and the buying journey timeline. Tailwind utility classes handle the rest.
+- `public/images/` contains local imagery. Replace files here to change a photo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rendering and interactivity
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The App Router maps `src/app/page.js` to `/`. The page and layout are Server Components. Next.js can build the initial HTML ahead of time because the content is local and does not depend on the incoming request. The production build marks this route as static.
 
-## Deploy on Vercel
+With request-time server-side rendering (SSR), the server generates HTML when a request arrives. A page that needs live availability for each visitor could use that approach. This homepage can reuse its pre-rendered HTML. React hydrates the interactive parts, including the search controls, filters, testimonial selector and event carousel. Project details and FAQs use native browser controls.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## What to try
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# InvestoExpert
+1. Change Buy, Rent or AI and submit a location for a local search preview.
+2. Filter the sample listings by city or category. Open View Details and close with Escape. View All Projects resets the filters.
+3. Swipe through project, city, award and office cards on a phone. Explore a city to jump to its office.
+4. Switch testimonials, rotate the events, and open an FAQ. Video and map links open external pages. The contact links open the device’s phone or email app.
+
+## Demo content
+
+This is a UI assignment. Search, AI and bookings have no backend. Prices, investment scores, awards, articles, office hours and other example content should be verified before public use.
+
+The logo, office details, city photos, consultation background, profile and buying journey photos come from [InvestoXpert](https://www.investoxpert.com/). Video thumbnails link to testimonials featured there. Some developer wordmarks are styled text. The hero, project, award, event, team and contact illustrations are AI-generated substitutes for unavailable design exports. They do not document actual properties, people or ceremonies. Replace these images with approved originals before a public launch.

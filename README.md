@@ -1,49 +1,73 @@
-# InvestoXpert homepage
+# InvestoXpert - Frontend Assignment
 
-A responsive, single-page real estate UI built with Next.js App Router, JavaScript, React and Tailwind CSS. The [Figma homepage](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1) is the design reference.
+A responsive real estate homepage developed using Next.js
+based on the provided Figma design.
 
-## Run locally
+## Tech Stack
 
-Use Node.js 22 or 24 and npm. From the folder containing `package.json`, run
+- Next.js (App Router)
+- React.js
+- JavaScript (JSX)
+- CSS
 
-```bash
-npm ci
+## Features
+
+- Responsive layout for desktop, tablet, and mobile devices.
+- Reusable React components.
+- Property listings, search bar, testimonials, FAQs,
+  and consultation sections.
+- Organized folder structure.
+
+## Getting Started
+
+Clone the repository:
+
+git clone https://github.com/utkarsh1480/InvestoExpert.git
+cd InvestoExpert
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
 npm run dev
-```
 
-Open [localhost:3000](http://localhost:3000). No API keys or database are required.
+Open http://localhost:3000 in your browser.
 
-For a production check, stop the development server and run
+## Implementation Approach
 
-```bash
-npm run lint
-npm run build
-npm start
-```
+I divided the homepage into smaller, reusable components
+such as Navbar, Hero, FeaturedProjects, Testimonials,
+and Footer.
 
-## Where to start
+This makes the code easier to understand, maintain,
+and update.
 
-- `src/app/page.js` lists the homepage sections in order.
-- `src/app/layout.js` loads Poppins and sets the page title and description.
-- `src/components/` contains one file per section. Each list is an array next to the section that displays it. `ProjectCard` renders a single listing. `NewsCard` is shared by insights and awards.
-- `src/app/globals.css` holds the shared styles, hero layout, mobile scrolling and the buying journey timeline. Tailwind utility classes handle the rest.
-- `public/images/` contains local imagery. Replace files here to change a photo.
+The layout is based on the provided Figma design,
+with a focus on visual accuracy and responsiveness.
 
-## Rendering and interactivity
+## Understanding of SSR and App Router
 
-The App Router maps `src/app/page.js` to `/`. The page and layout are Server Components. Next.js can build the initial HTML ahead of time because the content is local and does not depend on the incoming request. The production build marks this route as static.
+Server-Side Rendering (SSR) means generating HTML on
+the server for each request before sending it to the
+browser. It can improve initial content loading and SEO.
 
-With request-time server-side rendering (SSR), the server generates HTML when a request arrives. A page that needs live availability for each visitor could use that approach. This homepage can reuse its pre-rendered HTML. React hydrates the interactive parts, including the search controls, filters, testimonial selector and event carousel. Project details and FAQs use native browser controls.
+Next.js App Router uses file-based routing inside the
+app directory. The page.js file defines a page, while
+layout.js provides a shared layout.
 
-## What to try
+Components in the App Router are Server Components
+by default. Client Components are used when browser-side
+interactivity is required.
 
-1. Change Buy, Rent or AI and submit a location for a local search preview.
-2. Filter the sample listings by city or category. Open View Details and close with Escape. View All Projects resets the filters.
-3. Swipe through project, city, award and office cards on a phone. Explore a city to jump to its office.
-4. Switch testimonials, rotate the events, and open an FAQ. Video and map links open external pages. The contact links open the device’s phone or email app.
+Next.js also supports static rendering, so not every
+Server Component is rendered on each request.
 
-## Demo content
+## Design Reference
 
-This is a UI assignment. Search, AI and bookings have no backend. Prices, investment scores, awards, articles, office hours and other example content should be verified before public use.
+[Figma Design](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1)
 
-The logo, office details, city photos, consultation background, profile and buying journey photos come from [InvestoXpert](https://www.investoxpert.com/). Video thumbnails link to testimonials featured there. Some developer wordmarks are styled text. The hero, project, award, event, team and contact illustrations are AI-generated substitutes for unavailable design exports. They do not document actual properties, people or ceremonies. Replace these images with approved originals before a public launch.
+## Developer
+
+Utkarsh
